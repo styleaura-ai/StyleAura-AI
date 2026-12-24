@@ -112,15 +112,40 @@
             font-size: 17px !important;
         }
 
-        .btn {
-            display: inline-block;
-            background: #ff5277;
-            color: white;
-            padding: 11px 20px;
-            border-radius: 25px;
+       .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            background: linear-gradient(120deg, #e84375, #a855a8);
+            color: #ffffff;
+
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+
             text-decoration: none;
-            font-weight: bold;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+
             margin-top: 10px;
+
+            box-shadow: 0 8px 22px rgba(190, 75, 130, 0.22);
+            transition: all 0.35s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(120deg, #d93670, #9145a0);
+            color: #ffffff;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 28px rgba(190, 75, 130, 0.32);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
         }
 
         .empty {

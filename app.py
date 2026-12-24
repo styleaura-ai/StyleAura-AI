@@ -19,6 +19,9 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, template_folder="templates", static_folder="static")
 
 ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "")
+@app.context_processor
+def inject_admin_email():
+    return {"ADMIN_EMAIL": ADMIN_EMAIL}
 
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY", "change-this-development-secret"

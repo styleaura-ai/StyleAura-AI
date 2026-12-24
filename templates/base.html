@@ -16,11 +16,11 @@
 
 <nav class="navbar">
 
-    <a href="/" class="logo">StyleSense.</a>
+    <a href="/home" class="logo">StyleSense.</a>
 
     <div class="nav-links">
 
-        <a href="/">Home</a>
+        <a href="/home">Home</a>
 
         {% if current_user.is_authenticated %}
 
@@ -35,9 +35,9 @@
             <a href="/logout">Logout</a>
             <a href="/contact">Contact Us</a>
 
-            {% if current_user.email == "chavdanaisargi09@gmail.com" %}
-                <a href="{{ url_for('admin_messages') }}">Admin Dashboard</a>
-            {% endif %}
+        {% if current_user.is_authenticated and current_user.email|lower == ADMIN_EMAIL|lower %}
+            <a href="{{ url_for('admin_messages') }}">Admin Dashboard</a>
+        {% endif %}
 
         {% else %}
 
