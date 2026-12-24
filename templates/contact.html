@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container contact-container">
+
+    <h2 class="section-title">Contact Us 💗</h2>
+
+    <p class="subtitle">
+        We would love to hear from you!
+        Contact us for any questions or suggestions.
+    </p>
+
+    <form method="POST">
+
+        <label>Your Name</label>
+        <input type="text"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+        <label>Your Email</label>
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label>Subject</label>
+        <input type="text"
+               name="subject"
+               placeholder="Enter subject"
+               required>
+
+        <label>Your Message</label>
+        <textarea name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required></textarea>
+
+        <button type="submit">Send Message 💌</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

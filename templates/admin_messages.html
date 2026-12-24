@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="section-title">Admin Dashboard 💗</h2>
+
+    <p class="subtitle">Manage Your StyleSense Website</p>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="dashboard-stats">
+
+        <div class="product-card">
+            <h3>👥 Total Users</h3>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="product-card">
+            <h3>👗 Total Products</h3>
+            <h2>{{ total_products }}</h2>
+        </div>
+
+        <div class="product-card">
+            <h3>📩 Total Contact Messages</h3>
+            <h2>{{ messages|length }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- RECENT REGISTERED USERS -->
+
+    <h3>👥 Recent Registered Users</h3>
+
+    {% if recent_users %}
+
+        {% for user in recent_users %}
+
+        <div class="product-card">
+
+            <p><strong>User ID:</strong> {{ user.id }}</p>
+
+            <p><strong>Name:</strong> {{ user.name }}</p>
+
+            <p><strong>Email:</strong> {{ user.email }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No registered users available.</p>
+
+    {% endif %}
+
+
+    <!-- RECENT PRODUCTS -->
+
+    <h3>👗 Recent Products</h3>
+
+    {% if recent_products %}
+
+        {% for product in recent_products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+
+            <img
+                src="{{ product.image }}"
+                alt="{{ product.name }}"
+                style="width:150px; height:170px; object-fit:contain; border-radius:12px; background:#f8eaf2;"
+                onerror="this.style.display='none'"
+            >
+
+            {% else %}
+
+            <p>Image not available</p>
+
+            {% endif %}
+
+            <p><strong>Product ID:</strong> {{ product.id }}</p>
+
+            <p><strong>Name:</strong> {{ product.name }}</p>
+
+            <p><strong>Category:</strong> {{ product.category }}</p>
+
+            <p><strong>Gender:</strong> {{ product.gender }}</p>
+
+            <p><strong>Colour:</strong> {{ product.colour }}</p>
+
+            <p><strong>Style:</strong> {{ product.style }}</p>
+
+            <p><strong>Occasion:</strong> {{ product.occasion }}</p>
+
+            <p><strong>Price:</strong> ₹{{ product.price }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No products available.</p>
+
+    {% endif %}
+
+
+    <!-- CONTACT MESSAGES -->
+
+    <h3>📩 Contact Messages</h3>
+
+    {% if messages %}
+
+        {% for msg in messages %}
+
+        <div class="product-card">
+
+            <h3>{{ msg.subject }}</h3>
+
+            <p><strong>Name:</strong> {{ msg.name }}</p>
+
+            <p><strong>Email:</strong> {{ msg.email }}</p>
+
+            <p><strong>Message:</strong></p>
+
+            <p>{{ msg.message }}</p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ msg.created_at.strftime('%d-%m-%Y %I:%M %p') if msg.created_at else 'N/A' }}
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for('delete_contact_message', message_id=msg.id) }}"
+                onsubmit="return confirm('Are you sure you want to delete this message?');"
+            >
+
+                <button type="submit" class="btn">
+                    Delete Message 🗑️
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No contact messages available.</p>
+
+    {% endif %}
+
+
+    <!-- BACK TO HOME -->
+
+    <a href="{{ url_for('index') }}" class="btn">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

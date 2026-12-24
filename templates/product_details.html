@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.details-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.details-title {
+    text-align: center;
+    color: #d94b83;
+    margin-bottom: 25px;
+}
+
+.product-name {
+    text-align: center;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+/* CENTER PHOTOS */
+.details-photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 0 auto 45px;
+}
+
+.photo-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px;
+    margin: 0 auto;
+    background: #fff5fa;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #f5d6e4;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: white;
+}
+
+.photo-card h3 {
+    color: #d94b83;
+    margin-top: 15px;
+}
+
+.photo-price {
+    font-size: 19px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* PRODUCT INFORMATION */
+.details-info {
+    max-width: 750px;
+    margin: 45px auto 0;
+    padding: 25px;
+    background: #fff5fa;
+    border-radius: 15px;
+    line-height: 2;
+    text-align: center;
+}
+
+.details-info h3 {
+    color: #d94b83;
+    margin-bottom: 15px;
+}
+
+.details-info p {
+    color: #444;
+}
+
+.back-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #e75480, #d6336c);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: linear-gradient(135deg, #d6336c, #c2185b);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:600px) {
+
+    .details-container {
+        padding: 15px;
+    }
+
+    .details-photos {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .photo-card {
+        max-width: 100%;
+    }
+
+    .photo-card img {
+        height: 300px;
+    }
+
+    .details-info {
+        margin-top: 35px;
+        padding: 18px;
+    }
+
+}
+
+</style>
+
+<div class="details-container">
+
+    <h2 class="details-title">Product Details 💗</h2>
+
+    <h2 class="product-name">{{ product.name }}</h2>
+
+    <!-- PRODUCT PHOTOS -->
+
+    <div class="details-photos">
+
+        {% if product.image %}
+
+        <div class="photo-card">
+
+            <img
+                src="{{ product.image }}"
+                alt="Photo 1"
+            >
+
+            <h3>Photo 1</h3>
+
+            <p class="photo-price">
+                Price: ₹{{ product.price }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        {% if product.image2 %}
+
+        <div class="photo-card">
+
+            <img
+                src="{{ product.image2 }}"
+                alt="Photo 2"
+            >
+
+            <h3>Photo 2</h3>
+
+            <p class="photo-price">
+                Price: ₹{{ product.price2 }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- PRODUCT INFORMATION -->
+
+    <div class="details-info">
+
+        <h3>Product Information</h3>
+
+        <p>
+            <strong>Product Name:</strong>
+            {{ product.name }}
+        </p>
+
+        <p>
+            <strong>Gender:</strong>
+            {{ product.gender }}
+        </p>
+
+        <p>
+            <strong>Colour:</strong>
+            {{ product.colour }}
+        </p>
+
+        <p>
+            <strong>Style:</strong>
+            {{ product.style }}
+        </p>
+
+        <p>
+            <strong>Occasion:</strong>
+            {{ product.occasion }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ product.price }}
+        </p>
+
+        <a href="{{ url_for('recommendations') }}" class="back-button">
+
+              Back to Recommendations
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

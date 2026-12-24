@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleAura AI | Personalized Fashion Recommendation</title>
+
+    <meta name="description" content="StyleAura AI - Discover personalized fashion recommendations based on your style, colour and preferences.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="logo">StyleSense.</a>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        {% if current_user.is_authenticated %}
+
+            <span style="font-weight: 600; color: #e75480;">
+                Hello, {{ current_user.name }}!
+            </span>
+
+            <a href="/preferences">Find Style</a>
+            <a href="/profile">Profile</a>
+            <a href="/wishlist">Wishlist</a>
+            <a href="/history">History</a>
+            <a href="/logout">Logout</a>
+            <a href="/contact">Contact Us</a>
+
+            {% if current_user.email == "chavdanaisargi09@gmail.com" %}
+                <a href="{{ url_for('admin_messages') }}">Admin Dashboard</a>
+            {% endif %}
+
+        {% else %}
+
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<div class="messages">
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="alert">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 StyleAura AI | Personalized Fashion Recommendation System</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STYLE AURA | Discover Your Style</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fbf7f6;
+            color: #302532;
+            min-height: 100vh;
+        }
+
+        .welcome-page {
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(circle at 10% 15%, #f5dce9 0, transparent 35%),
+                radial-gradient(circle at 90% 85%, #e8ddf5 0, transparent 35%),
+                linear-gradient(135deg, #fffaf8, #f8eef5);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 28px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: #56394e;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #98778e;
+            text-transform: uppercase;
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1200px;
+            min-height: 76vh;
+            margin: auto;
+            padding: 55px 30px 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: appear 1s ease;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 5px;
+            color: #a56c91;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 7vw, 88px);
+            line-height: 1.04;
+            font-weight: 500;
+            color: #493347;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #b579a0;
+            font-style: italic;
+        }
+
+        .description {
+            max-width: 580px;
+            margin: 0 auto;
+            color: #806e7c;
+            font-size: 15px;
+            line-height: 2;
+            font-weight: 300;
+        }
+
+        /* BUTTON */
+
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            background: linear-gradient(110deg, #9d668b, #76547f);
+            box-shadow: 0 12px 30px rgba(130, 82, 119, 0.25);
+            transition: 0.3s ease;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 17px 35px rgba(130, 82, 119, 0.35);
+        }
+
+        .arrow {
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .explore-btn:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        .button-hint {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #786b80;
+            letter-spacing: 0.3px;
+        }
+
+        /* DECORATIVE CIRCLES */
+
+        .decoration {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .circle-one {
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(181, 121, 160, 0.25);
+            top: 18%;
+            left: -100px;
+        }
+
+        .circle-two {
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(181, 121, 160, 0.2);
+            bottom: 5%;
+            right: -140px;
+        }
+
+        .circle-three {
+            width: 100px;
+            height: 100px;
+            background: rgba(230, 198, 220, 0.2);
+            top: 20%;
+            right: 12%;
+            filter: blur(2px);
+        }
+
+        /* FEATURES */
+
+        .features {
+            width: 100%;
+            padding: 28px 8%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 55px;
+            border-top: 1px solid rgba(165, 108, 145, 0.15);
+            background: rgba(255,255,255,0.38);
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #f0e0eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #98678b;
+            font-size: 17px;
+        }
+
+        .feature-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6f586a;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #a28d9d;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 650px) {
+
+            .navbar {
+                padding: 23px 6%;
+            }
+
+            .logo {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+
+            .nav-label {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .hero {
+                min-height: 76vh;
+                padding: 45px 22px;
+            }
+
+            .eyebrow {
+                font-size: 10px;
+                letter-spacing: 3px;
+                margin-bottom: 22px;
+            }
+
+            .hero h1 {
+                font-size: 53px;
+            }
+
+            .description {
+                font-size: 13px;
+                line-height: 1.9;
+            }
+
+            .explore-btn {
+                padding: 16px 27px;
+                font-size: 12px;
+            }
+
+            .features {
+                padding: 23px 12px;
+                gap: 17px;
+                flex-wrap: wrap;
+            }
+
+            .feature {
+                flex-direction: column;
+                text-align: center;
+                gap: 7px;
+                width: 27%;
+            }
+
+            .feature-text {
+                font-size: 9px;
+                line-height: 1.5;
+            }
+
+            .feature-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 15px;
+            }
+
+            .footer {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="welcome-page">
+
+    <div class="decoration circle-one"></div>
+    <div class="decoration circle-two"></div>
+    <div class="decoration circle-three"></div>
+
+    <nav class="navbar">
+
+        <div class="logo">STYLE AURA</div>
+
+        <div class="nav-label">Your Fashion Destination</div>
+
+    </nav>
+
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                THE ART OF YOUR STYLE
+            </div>
+
+            <h1>
+                Discover the Style<br>
+                That <span>Defines You</span>
+            </h1>
+
+            <p class="description">
+                Fashion that reflects your personality.
+                Personalized just for you with AI.
+                Discover outfits that make every moment
+                uniquely yours.
+            </p>
+
+            <a href="{{ url_for('index') }}"
+               class="explore-btn">
+
+                Unveil Your Style
+
+                <span class="arrow">→</span>
+
+            </a>
+
+            <p class="button-hint">
+                Click below to explore your personalized fashion experience.
+            </p>
+
+        </div>
+
+    </main>
+
+    <section class="features">
+
+        <div class="feature">
+            <div class="feature-icon">✧</div>
+            <div class="feature-text">
+                AI Powered<br>Recommendations
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">♡</div>
+            <div class="feature-text">
+                Latest Fashion<br>Trends
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✦</div>
+            <div class="feature-text">
+                Your Personal<br>Style
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        STYLE AURA · ELEVATE YOUR EVERYDAY STYLE
+    </footer>
+
+</div>
+
+</body>
+</html>

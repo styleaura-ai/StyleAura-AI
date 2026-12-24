@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Edit Your Profile</h2>
+    <p>Update your personal information.</p>
+
+    <form method="POST">
+
+        <label>Name</label>
+        <input type="text"
+               name="name"
+               value="{{ user.name }}"
+               required>
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               value="{{ user.email }}"
+               required>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('profile') }}">Back to Profile</a>
+
+</div>
+
+{% endblock %}

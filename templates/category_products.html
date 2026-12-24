@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ category_name }} | StyleSense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffafd;
+            color: #292039;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #ff5277;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #393044;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 45px 15px 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #82778b;
+        }
+
+        .product-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: contain;
+            background: #f8eaf2;
+            display: block;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #292039 !important;
+            font-weight: bold;
+            font-size: 17px !important;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff5277;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 10px;
+            color: #82778b;
+        }
+
+        footer {
+            background: #292039;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        @media(max-width: 768px) {
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 480px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">StyleSense.</div>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('preferences') }}">Discover</a>
+        <a href="{{ url_for('wishlist') }}">Wishlist</a>
+        <a href="{{ url_for('history') }}">History</a>
+    </nav>
+
+</header>
+
+<section class="heading">
+
+    <h1>{{ category_name }}</h1>
+
+    <p>Explore Male and Female fashion collections.</p>
+
+</section>
+
+<section class="product-container">
+
+    {% for product in products %}
+
+    <div class="product-card">
+
+        <img
+            src="{{ product.image }}"
+            alt="{{ product.name }}"
+        >
+
+        <div class="product-info">
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.gender }}</p>
+
+            <p>{{ product.colour }}</p>
+
+            <p>{{ product.style }}</p>
+
+            <p>{{ product.occasion }}</p>
+
+            <p class="price">₹{{ product.price }}</p>
+
+            <a href="{{ url_for('product_details', product_id=product.id) }}"
+               class="btn">
+                View Details 
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h2>No Products Found</h2>
+        <p>No products are currently available in this category.</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<footer>
+    <p>© 2026 StyleSense. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

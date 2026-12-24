@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Your Fashion Preferences</h2>
+    <p>Choose your favourite fashion options.</p>
+
+    <form method="POST">
+
+        <label>Gender</label>
+        <select name="gender" id="gender" required>
+            <option value="">Select Gender</option>
+        </select>
+
+        <label>Favorite Colour</label>
+        <select name="colour" id="color" required disabled>
+            <option value="">Select Colour</option>
+        </select>
+
+        <label>Choose Your Style</label>
+        <select name="style" id="style" required disabled>
+            <option value="">Select Style</option>
+        </select>
+
+        <label>Occasion</label>
+        <select name="occasion" id="occasion" required disabled>
+            <option value="">Select Occasion</option>
+        </select>
+
+        <label>Budget (₹)</label>
+        <select name="budget_value" id="budget" required disabled>
+            <option value="">Select Budget</option>
+        </select>
+
+        <button type="submit" class="btn">
+            Get Recommendations
+        </button>
+
+    </form>
+
+</div>
+
+<!-- FLASK DATA -->
+<script type="application/json" id="catalog-data">
+{{ product_options | tojson }}
+</script>
+
+<script type="application/json" id="prices-data">
+{{ product_prices | tojson }}
+</script>
+
+<script type="application/json" id="preferred-style-data">
+{{ selected_style | tojson }}
+</script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const catalog = JSON.parse(
+        document.getElementById("catalog-data").textContent
+    );
+
+    const productPrices = JSON.parse(
+        document.getElementById("prices-data").textContent
+    );
+
+    const preferredStyle = JSON.parse(
+        document.getElementById("preferred-style-data").textContent
+    );
+
+    const genderSelect = document.getElementById("gender");
+    const colourSelect = document.getElementById("color");
+    const styleSelect = document.getElementById("style");
+    const occasionSelect = document.getElementById("occasion");
+    const budgetSelect = document.getElementById("budget");
+
+    function resetSelect(select, placeholder) {
+
+        select.innerHTML = "";
+
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = placeholder;
+
+        select.appendChild(option);
+        select.disabled = true;
+    }
+
+    function addOptions(select, values) {
+
+        values.forEach(function (value) {
+
+            const option = document.createElement("option");
+
+            option.value = value;
+            option.textContent = value;
+
+            select.appendChild(option);
+
+        });
+
+        select.disabled = values.length === 0;
+    }
+
+    // DYNAMIC BUDGET
+    function loadBudgets() {
+
+        resetSelect(budgetSelect, "Select Budget");
+
+        const gender = genderSelect.value;
+        const colour = colourSelect.value;
+        const style = styleSelect.value;
+        const occasion = occasionSelect.value;
+
+        if (!gender || !colour || !style || !occasion) {
+            return;
+        }
+
+        const prices =
+            productPrices[gender]?.[colour]?.[style]?.[occasion] || [];
+
+        const budgets = [...new Set(
+
+            prices
+                .map(function (price) {
+                    return Math.ceil(Number(price) / 100) * 100;
+                })
+                .filter(function (price) {
+                    return price > 0 && price < 5000;
+                })
+
+        )].sort(function (a, b) {
+            return a - b;
+        });
+
+        budgets.forEach(function (price) {
+
+            const option = document.createElement("option");
+
+            option.value = price;
+            option.textContent = "₹" +
+                price.toLocaleString("en-IN");
+
+            budgetSelect.appendChild(option);
+
+        });
+
+        // FINAL ALL PRODUCTS OPTION
+        const allOption = document.createElement("option");
+
+        allOption.value = "5000";
+        allOption.textContent = "₹5,000 - All Products";
+
+        budgetSelect.appendChild(allOption);
+
+        budgetSelect.disabled = false;
+    }
+
+    // GENDER
+    addOptions(
+        genderSelect,
+        Object.keys(catalog || {}).sort()
+    );
+
+    genderSelect.addEventListener("change", function () {
+
+        resetSelect(colourSelect, "Select Colour");
+        resetSelect(styleSelect, "Select Style");
+        resetSelect(occasionSelect, "Select Occasion");
+        resetSelect(budgetSelect, "Select Budget");
+
+        const gender = genderSelect.value;
+
+        if (!gender || !catalog[gender]) return;
+
+        addOptions(
+            colourSelect,
+            Object.keys(catalog[gender]).sort()
+        );
+
+    });
+
+    // COLOUR
+    colourSelect.addEventListener("change", function () {
+
+        resetSelect(styleSelect, "Select Style");
+        resetSelect(occasionSelect, "Select Occasion");
+        resetSelect(budgetSelect, "Select Budget");
+
+        const gender = genderSelect.value;
+        const colour = colourSelect.value;
+
+        if (!gender || !colour) return;
+
+        const styles = catalog[gender]?.[colour];
+
+        if (!styles) return;
+
+        addOptions(
+            styleSelect,
+            Object.keys(styles).sort()
+        );
+
+        if (preferredStyle && styles[preferredStyle]) {
+
+            styleSelect.value = preferredStyle;
+
+            styleSelect.dispatchEvent(
+                new Event("change")
+            );
+
+        }
+
+    });
+
+    // STYLE
+    styleSelect.addEventListener("change", function () {
+
+        resetSelect(occasionSelect, "Select Occasion");
+        resetSelect(budgetSelect, "Select Budget");
+
+        const gender = genderSelect.value;
+        const colour = colourSelect.value;
+        const style = styleSelect.value;
+
+        if (!gender || !colour || !style) return;
+
+        const occasions = catalog[gender]?.[colour]?.[style];
+
+        if (!occasions) return;
+
+        addOptions(
+            occasionSelect,
+            occasions
+        );
+
+    });
+
+    // OCCASION
+    occasionSelect.addEventListener("change", function () {
+
+        loadBudgets();
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

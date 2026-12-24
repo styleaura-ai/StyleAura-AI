@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.profile-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.profile-container h2 {
+    text-align: center;
+    color: #d94b83;
+    margin-bottom: 25px;
+}
+
+.profile-info {
+    background: #fff5fa;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.profile-info p {
+    margin: 8px 0;
+    color: #444;
+}
+
+.profile-actions {
+    text-align: center;
+    margin-top: 25px;
+}
+</style>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <div class="profile-info">
+        <p><strong>User Name:</strong> {{ user.name }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Email Address:</strong> {{ user.email }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Account ID:</strong> {{ user.id }}</p>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{{ url_for('edit_profile') }}" class="btn">
+            Edit Profile
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

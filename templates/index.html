@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleSense | Discover Your Style</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffafd;
+            color: #292039;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #ff5277;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #393044;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #ff5277;
+        }
+
+        /* HERO */
+        .hero {
+            margin: 30px auto;
+            width: 90%;
+            min-height: 390px;
+            border-radius: 25px;
+            padding: 65px 7%;
+            background: linear-gradient(120deg, #ffe0e9, #e9dcff);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            color: #e84375;
+            letter-spacing: 3px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin: 20px 0;
+            color: #292039;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #62566b;
+            margin-bottom: 25px;
+        }
+
+       /* PREMIUM BUTTON STYLE - SAME AS WELCOME PAGE */
+
+        .btn,
+            .trending-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 14px 30px;
+
+            background: linear-gradient(120deg, #e84375, #a855a8);
+            color: #ffffff;
+
+            border: none;
+            border-radius: 50px;
+
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+
+            cursor: pointer;
+
+            box-shadow: 0 8px 22px rgba(190, 75, 130, 0.22);
+
+            transition: all 0.35s ease;
+        }
+
+        .btn:hover,
+        .trending-btn:hover {
+            background: linear-gradient(120deg, #d93670, #9145a0);
+            color: #ffffff;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 28px rgba(190, 75, 130, 0.32);
+        }
+
+        .btn:active,
+        .trending-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* TRENDING BUTTON SIZE */
+        .trending-btn {
+            margin-top: 10px;
+            padding: 12px 25px;
+            font-size: 13px;
+        }
+
+        /* SECTIONS */
+        .section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 65px auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #82778b;
+            line-height: 1.6;
+        }
+
+        /* CATEGORY CARDS */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(65,35,80,0.09);
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(65,35,80,0.15);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            background: #f8eaf2;
+        }
+
+@media (max-width: 768px) {
+    .category-card img {
+        height: 170px;
+    }
+}
+
+        .category-info {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .category-info h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .category-info a {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+/* TRENDING FASHION */
+
+.trending-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.trending-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.trending-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.trending-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    display: block;
+    background: #f8eaf2;
+}
+
+.trending-info {
+    padding: 17px;
+}
+
+.trending-info h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.trending-info p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.trending-price {
+    font-size: 17px !important;
+    font-weight: bold;
+    color: #292039 !important;
+}
+
+        /* AI BANNER */
+        .ai-banner {
+            background: linear-gradient(120deg, #e9dcff, #ffe0e9);
+            padding: 55px 20px;
+            border-radius: 22px;
+            text-align: center;
+        }
+
+        .ai-banner h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .ai-banner p {
+            color: #62566b;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #292039;
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            margin-top: 65px;
+        }
+
+        footer p {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px) {
+            .category-grid,
+            .trending-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero {
+                padding: 45px 7%;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .category-grid,
+            .trending-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card img {
+                height: 190px;
+            }
+        }
+
+       @media(max-width: 480px) {
+    .category-card img {
+        height: 170px !important;
+    }
+
+    .trending-card img {
+        height: 190px !important;
+    }
+}
+@media(max-width: 768px) {
+    .trending-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trending-card img {
+        height: 160px;
+    }
+}
+
+@media(max-width: 480px) {
+    .trending-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trending-card img {
+        height: 190px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">StyleSense.</div>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('preferences') }}">Discover</a>
+            <a href="{{ url_for('wishlist') }}">Wishlist</a>
+            <a href="{{ url_for('history') }}">History</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="tag">YOUR STYLE, YOUR IDENTITY</span>
+
+            <h1>Discover Fashion That Defines You.</h1>
+
+            <p>
+                Explore Your Favourite Fashion Styles and Discover
+                Personalized Outfit Recommendations with StyleSense.
+                Your Perfect Look Starts here.!
+            </p>
+
+            <a href="{{ url_for('preferences') }}" class="btn">
+                Explore Your Style 
+            </a>
+
+        </div>
+    </section>
+
+   <!-- CATEGORY SECTION -->
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Explore Fashion Categories</h2>
+        <p>Find the fashion style that matches your personality.</p>
+    </div>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <div class="category-card">
+
+            <a href="{{ url_for('category_products', category_name=category.name) }}">
+
+                <img
+                    src="{{ url_for('static', filename='images/new_collection/' + category.image) }}"
+                    alt="{{ category.name }}"
+                >
+
+            </a>
+
+            <div class="category-info">
+
+                <h3>{{ category.name }}</h3>
+
+                <a href="{{ url_for('category_products', category_name=category.name) }}"
+                   class="btn">
+                    Explore Style
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+ <!-- TRENDING SECTION -->
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Trending Fashion</h2>
+        <p>Explore our latest fashion collection.</p>
+    </div>
+
+    <div class="trending-grid">
+
+        {% for product in products %}
+
+        <div class="trending-card">
+
+            <img
+                src="{{ product.image }}"
+                alt="{{ product.name }}"
+                onerror="this.style.display='none'"
+            >
+
+            <div class="trending-info">
+
+                <h3>{{ product.name }}</h3>
+
+                <p>
+                    {{ product.style }} | {{ product.colour }}
+                </p>
+
+                <p class="trending-price">
+                    ₹{{ product.price }}
+                </p>
+
+                <a href="{{ url_for('product_details', product_id=product.id) }}"
+                   class="trending-btn">
+                    Discover Look 
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No products available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+    <!-- AI RECOMMENDATION BANNER -->
+    <section class="section">
+
+        <div class="ai-banner">
+
+            <h2>Find Your Perfect Outfit with AI</h2>
+
+            <p>
+                Select your gender, favourite colour, fashion style
+                and occasion to discover personalized recommendations.
+            </p>
+
+            <a href="{{ url_for('preferences') }}" class="btn">
+                Get My Recommendations
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 StyleSense. All Rights Reserved.</p>
+        <p>Your Fashion. Your Personality. Your Style.</p>
+    </footer>
+
+</body>
+</html>

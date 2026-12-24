@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Welcome Back</h2>
+    <p>Login to your StyleSense account.</p>
+
+    <form method="POST">
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit" class="btn">
+            Login
+        </button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="/register">Register here</a>
+    </p>
+</div>
+
+{% endblock %}
