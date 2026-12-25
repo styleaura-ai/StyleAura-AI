@@ -7,3 +7,12 @@ instance/
 *.sqlite
 *.sqlite3
 *.zip
+*.apply_photo_mapping.py
+*.check_categories.py
+*.create_dataset.py
+*.fix_csv.py
+*.fix_gender.py
+*.generate_dataset.py
+*.prepare_verified_mapping.py
+*.setup_photos.py
+*.update_categories.py
