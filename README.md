@@ -1,12 +1,24 @@
 <p align="center">
   <img src="styleaura-banner.png" width="100%">
-</p>
+</p>StyleAura AI
+
+AI-Powered Personalized Fashion Recommendation System
+
+Discover Your Style. Define Your Aura.
+
+---
+
 🌸 Website Preview
 
-Home Page
+Welcome Page
 
-"StyleAura AI Welcomepage" (homepage.jpg)
+<p align="center">
+  <img src="welcome%20page.jpg" width="100%" alt="StyleAura AI Homepage">
+</p>Discover the Style That Defines You.
 
+---
+
+About the Project
 Discover the Style That Defines You.
 ✨ StyleAura AI
 
